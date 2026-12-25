@@ -4,6 +4,7 @@
 #   - beta    : 測試中，顯示於 LINE 選單並可執行
 #   - hidden  : 系統已可用但不在選單顯示（僅支援直接輸入 /x.x 呼叫）
 #   - planned : 規劃中，不在選單顯示且不可執行
+
 version: '1.0'
 default_max_items: 5
 menus:
@@ -78,68 +79,258 @@ menus:
   label: 🏛️ GP03：台灣政府開放資料庫
   children:
   - id: '3.1'
-    label: 政府機關名錄查詢
-    hacp_cap: gp03.govdb.search
-    ai_hints: 查詢中央或地方政府機關名稱與代碼（如：經濟部、衛福部、新竹市政府）
-    args:
-    - name: keyword
-      prompt: 請輸入政府機關名稱關鍵字
-      required: true
+    label: 政府機關與研究報告查詢 (tw-gov-db)
     phase: beta
+    children:
+    - id: 3.1.1
+      label: 政府機關名錄查詢
+      hacp_cap: gp03.govdb.search
+      ai_hints: 查詢中央或地方政府機關名稱與代碼（如：經濟部、衛福部、新竹市政府）
+      args:
+      - name: keyword
+        prompt: 請輸入政府機關名稱關鍵字
+        required: true
+      phase: beta
+    - id: 3.1.2
+      label: 政府委託研究報告查詢
+      hacp_cap: gp03.govdb.reports
+      ai_hints: 查詢政府各部會委託研究與結案報告清單
+      args:
+      - name: keyword
+        prompt: 請輸入研究主題關鍵字（如：智慧運輸、淨零碳排）
+        required: true
+      phase: planned
   - id: '3.2'
-    label: 金融機構與公司查詢 (金管會)
-    hacp_cap: gp03.fsc.search
-    ai_hints: 查詢銀行、金控、保險、證券等金融機構（如：富邦、國泰、台新）
-    args:
-    - name: keyword
-      prompt: 請輸入金融機構名稱
-      required: true
+    label: 金融監理與防詐警示 (tw-fsc-db)
     phase: beta
+    children:
+    - id: 3.2.1
+      label: 金融機構與公司查詢 (金管會)
+      hacp_cap: gp03.fsc.search
+      ai_hints: 查詢銀行、金控、保險、證券等金融機構（如：富邦、國泰、台新）
+      args:
+      - name: keyword
+        prompt: 請輸入金融機構名稱
+        required: true
+      phase: beta
+    - id: 3.2.2
+      label: 金融裁罰與防詐警示查詢
+      hacp_cap: gp03.fsc.sanction
+      ai_hints: 查詢金管會裁罰處分案件，協助民眾辨識違規機構與防範詐騙
+      args:
+      - name: keyword
+        prompt: 請輸入金融機構或關鍵字（如：富邦、國泰）
+        required: true
+      phase: planned
+    - id: 3.2.3
+      label: 銀行與金控財務體質查詢
+      hacp_cap: gp03.fsc.bank
+      ai_hints: 查詢本國銀行、金控公司放款與資產品質公開指標
+      args:
+      - name: keyword
+        prompt: 請輸入銀行或金控名稱（如：臺灣銀行、富邦）
+        required: true
+      phase: planned
+    - id: 3.2.4
+      label: 上市櫃公司營收與估值查詢
+      hacp_cap: gp03.fsc.company
+      ai_hints: 查詢公開發行／上市櫃公司月營收與基本面資料
+      args:
+      - name: keyword
+        prompt: 請輸入公司名稱或股票代號（如：台積電、2330）
+        required: true
+      phase: planned
+    - id: 3.2.5
+      label: 合法虛擬資產 (VASP) 業者查詢
+      hacp_cap: gp03.fsc.fintech
+      ai_hints: 查詢金管會完成洗錢防制法令遵循聲明之合法虛擬資產平台業者
+      args:
+      - name: keyword
+        prompt: 請輸入平台名稱或關鍵字
+        required: false
+      phase: planned
+    - id: 3.2.6
+      label: 保險機構與消費爭議申訴查詢
+      hacp_cap: gp03.fsc.insurer
+      ai_hints: 查詢產壽險公司資訊、申訴爭議趨勢與特別補償基金
+      args:
+      - name: keyword
+        prompt: 請輸入保險公司名稱或關鍵字
+        required: true
+      phase: planned
   - id: '3.3'
-    label: 農產品與批發市場 (農業部)
-    hacp_cap: gp03.agro.search
-    ai_hints: 查詢農產品名稱與交易品項（如：甘藍、水稻、高麗菜）
-    args:
-    - name: keyword
-      prompt: 請輸入農產品名稱
-      required: true
+    label: 農業產銷與食安溯源 (tw-agro-db)
     phase: beta
+    children:
+    - id: 3.3.1
+      label: 農產品與批發市場 (農業部)
+      hacp_cap: gp03.agro.search
+      ai_hints: 查詢農產品名稱與交易品項（如：甘藍、水稻、高麗菜）
+      args:
+      - name: keyword
+        prompt: 請輸入農產品名稱
+        required: true
+      phase: beta
+    - id: 3.3.2
+      label: 農藥殘留與用藥安全查詢
+      hacp_cap: gp03.agro.pesticide
+      ai_hints: 查詢核准農藥資訊與農產品農藥殘留容許量 (MRL)
+      args:
+      - name: keyword
+        prompt: 請輸入作物或農藥名稱（如：草莓、水稻）
+        required: true
+      phase: beta
+    - id: 3.3.3
+      label: 有機農產品認證查詢
+      hacp_cap: gp03.agro.organic
+      ai_hints: 查詢台灣有機農業認證機構與有機農產品驗證資訊
+      args:
+      - name: keyword
+        prompt: 請輸入農場、產品或縣市名稱
+        required: true
+      phase: beta
   - id: '3.4'
-    label: 行政區與地名標準化 (內政部)
-    hacp_cap: gp03.moi.search
-    ai_hints: 查詢縣市、鄉鎮市區標準行政區名稱與代碼（如：臺北、新竹市）
-    args:
-    - name: keyword
-      prompt: 請輸入縣市或鄉鎮區名稱
-      required: true
+    label: 內政地政與空間便民 (tw-moi-db)
     phase: beta
+    children:
+    - id: 3.4.1
+      label: 行政區與地名標準化 (內政部)
+      hacp_cap: gp03.moi.search
+      ai_hints: 查詢縣市、鄉鎮市區標準行政區名稱與代碼（如：臺北、新竹市）
+      args:
+      - name: keyword
+        prompt: 請輸入縣市或鄉鎮區名稱
+        required: true
+      phase: beta
+    - id: 3.4.2
+      label: 實價登錄統計查詢
+      hacp_cap: gp03.moi.export-real-estate
+      ai_hints: 查詢村里級不動產實價登錄統計資訊
+      args:
+      - name: keyword
+        prompt: 請輸入縣市或鄉鎮區名稱
+        required: true
+      phase: planned
+    - id: 3.4.3
+      label: 建築執照與使用執照查詢
+      hacp_cap: gp03.moi.export-permits
+      ai_hints: 查詢建築執照與使用執照明細資料
+      args:
+      - name: keyword
+        prompt: 請輸入縣市或建案關鍵字
+        required: true
+      phase: planned
   - id: '3.5'
-    label: 企業與能源資料 (經濟部)
-    hacp_cap: gp03.moea.search
-    ai_hints: 查詢經濟部轄下企業、工廠或能源相關資料（如：台電、中油）
-    args:
-    - name: keyword
-      prompt: 請輸入企業或關鍵字
-      required: true
+    label: 經濟商工與水利防災 (tw-moea-db)
     phase: beta
+    children:
+    - id: 3.5.1
+      label: 企業與能源資料 (經濟部)
+      hacp_cap: gp03.moea.search
+      ai_hints: 查詢經濟部轄下企業、工廠或能源相關資料（如：台電、中油）
+      args:
+      - name: keyword
+        prompt: 請輸入企業或關鍵字
+        required: true
+      phase: beta
+    - id: 3.5.2
+      label: 水利水文與災防查詢
+      hacp_cap: gp03.moea.e40
+      ai_hints: 查詢水庫水情、河川水位與水利防災公開資訊
+      args:
+      - name: keyword
+        prompt: 請輸入水庫、測站或河川名稱
+        required: true
+      phase: planned
+    - id: 3.5.3
+      label: 能源、油氣與節能查詢
+      hacp_cap: gp03.moea.e30
+      ai_hints: 查詢能源供需、油氣與節能相關公開資訊
+      args:
+      - name: keyword
+        prompt: 請輸入能源或節能關鍵字
+        required: true
+      phase: planned
   - id: '3.6'
-    label: 環境監測與噪音測站 (環境部)
-    hacp_cap: gp03.moenv.search
-    ai_hints: 查詢各縣市環境監測站、空氣品質或噪音測站（如：臺北、高雄）
-    args:
-    - name: keyword
-      prompt: 請輸入縣市或測站關鍵字
-      required: true
+    label: 環境空品、水質與環保裁罰 (tw-moenv-db)
     phase: beta
+    children:
+    - id: 3.6.1
+      label: 環境監測與噪音測站 (環境部)
+      hacp_cap: gp03.moenv.search
+      ai_hints: 查詢各縣市環境監測站、空氣品質或噪音測站（如：臺北、高雄）
+      args:
+      - name: keyword
+        prompt: 請輸入縣市或測站關鍵字
+        required: true
+      phase: beta
+    - id: 3.6.2
+      label: 空氣品質與噪音測站查詢
+      hacp_cap: gp03.moenv.air
+      ai_hints: 查詢各地空氣品質指標 (AQI) 與環境噪音監測站資訊
+      args:
+      - name: keyword
+        prompt: 請輸入縣市或測站名稱（如：臺北市、板橋）
+        required: true
+      phase: planned
+    - id: 3.6.3
+      label: 水庫水質與飲用水安全查詢
+      hacp_cap: gp03.moenv.water
+      ai_hints: 查詢水庫水質監測與自來水飲用水質統計
+      args:
+      - name: keyword
+        prompt: 請輸入水庫名稱或縣市（如：翡翠水庫、石門水庫）
+        required: true
+      phase: planned
+    - id: 3.6.4
+      label: 環評書件與環保裁罰查詢
+      hacp_cap: gp03.moenv.penalty
+      ai_hints: 查詢環境影響評估審查結果與企業環保裁罰紀錄
+      args:
+      - name: keyword
+        prompt: 請輸入開發案或企業名稱
+        required: true
+      phase: planned
   - id: '3.7'
-    label: 藥品許可證與成分查詢 (衛福部)
-    hacp_cap: gp03.med.search
-    ai_hints: 查詢藥品名稱、成分、許可證字號或適應症（如：普拿疼、阿斯匹靈）
-    args:
-    - name: keyword
-      prompt: 請輸入藥品名稱或成分
-      required: true
+    label: 醫療用藥與健保查詢 (tw-med-db)
     phase: beta
+    children:
+    - id: 3.7.1
+      label: 藥品許可證與成分查詢 (衛福部)
+      hacp_cap: gp03.med.search
+      ai_hints: 查詢藥品名稱、成分、許可證字號或適應症（如：普拿疼、阿斯匹靈）
+      args:
+      - name: keyword
+        prompt: 請輸入藥品名稱或成分
+        required: true
+      phase: beta
+    - id: 3.7.2
+      label: 醫療器材許可證查詢
+      hacp_cap: gp03.med.device
+      ai_hints: 查詢衛福部核准之醫療器材許可證與品名（如口罩、血壓計）
+      args:
+      - name: keyword
+        prompt: 請輸入醫材名稱或許可證字號（如：血壓計、隱形眼鏡）
+        required: true
+      phase: planned
+    - id: 3.7.3
+      label: 全國醫院與診所院所查詢
+      hacp_cap: gp03.med.hospital
+      ai_hints: 查詢全國健保特約醫院、診所名稱與所在地
+      args:
+      - name: keyword
+        prompt: 請輸入醫院名稱或縣市（如：台大醫院、新竹）
+        required: true
+      phase: planned
+    - id: 3.7.4
+      label: 藥品回收與安全警訊查詢
+      hacp_cap: gp03.med.recall
+      ai_hints: 查詢近期藥品下架回收與食藥署安全警訊
+      args:
+      - name: keyword
+        prompt: 請輸入藥品名稱或關鍵字
+        required: false
+      phase: planned
   phase: beta
 - id: '4'
   label: ⚖️ GP04：法規與實務見解 (LawDB)
@@ -153,11 +344,122 @@ menus:
       prompt: 請輸入法規或判決關鍵字
       required: true
     phase: beta
+  - id: '4.2'
+    label: 台灣法規與條文查詢 (law_meta_in)
+    children:
+    - id: 4.1.1
+      label: 法條關鍵字搜尋
+      hacp_cap: gp04.lawdb.search
+      ai_hints: 搜尋台灣現行法規條文內容（對應 law_cli.py search）
+      args:
+      - name: keyword
+        prompt: 請輸入想查詢的法規或生活關鍵字（如：健保、加班費、個資）
+        required: true
+      phase: planned
+    - id: 4.1.2
+      label: 法規名錄與白話摘要
+      hacp_cap: gp04.lawdb.laws
+      ai_hints: 查詢法規基本資料與 AI 白話摘要（對應 law_cli.py laws）
+      args:
+      - name: keyword
+        prompt: 請輸入法規名稱關鍵字（如：勞基法、民法）
+        required: true
+      phase: planned
+    - id: 4.1.3
+      label: 指定條文全文查詢
+      hacp_cap: gp04.lawdb.get
+      ai_hints: 取得特定法規的指定條文全文與相關概念（對應 law_cli.py get）
+      args:
+      - name: law
+        prompt: 請輸入法規名稱或 PCode（如：勞動基準法）
+        required: true
+      - name: article
+        prompt: 請輸入條號（如：第 24 條）
+        required: true
+      phase: planned
+    - id: 4.1.4
+      label: 法律名詞與概念解釋
+      hacp_cap: gp04.lawdb.concept
+      ai_hints: 查詢法律專有名詞與概念定義（對應 law_cli.py concept）
+      args:
+      - name: keyword
+        prompt: 請輸入法律名詞或概念（如：正當防衛、連帶責任）
+        required: true
+      phase: planned
+    - id: 4.1.5
+      label: 相關法規與母子法查詢
+      hacp_cap: gp04.lawdb.related
+      ai_hints: 查詢法規的跨法引用網絡與母子法授權關係（對應 law_cli.py related / hierarchy）
+      args:
+      - name: law
+        prompt: 請輸入法規名稱或 PCode（如：全民健康保險法）
+        required: true
+      phase: planned
+  - id: '4.3'
+    label: 民眾權益、罰則與修法影響 (law_meta_in)
+    children:
+    - id: 4.2.1
+      label: 違法罰則與刑事責任查詢
+      hacp_cap: gp04.lawdb.penalties
+      ai_hints: 自動整理特定法規中的罰鍰金額與刑事責任條文（對應 law_cli.py penalties）
+      args:
+      - name: law
+        prompt: 請輸入欲查詢罰則的法規名稱（如：道路交通管理處罰條例）
+        required: true
+      phase: planned
+    - id: 4.2.2
+      label: 應注意與禁止事項檢核
+      hacp_cap: gp04.lawdb.audit
+      ai_hints: 自動整理法規中「應、不得、禁止」等民眾或企業義務條文（對應 law_cli.py audit）
+      args:
+      - name: law
+        prompt: 請輸入法規名稱（如：個人資料保護法）
+        required: true
+      phase: planned
+    - id: 4.2.3
+      label: 修法沿革與影響評估
+      hacp_cap: gp04.lawdb.diff
+      ai_hints: 查詢法規歷次修法沿革與條文修訂連鎖影響（對應 law_cli.py diff / impact）
+      args:
+      - name: law
+        prompt: 請輸入法規名稱（如：勞動基準法）
+        required: true
+      phase: planned
+    - id: 4.2.4
+      label: 跨部會法規監管雷達
+      hacp_cap: gp04.lawdb.radar
+      ai_hints: 依生活或產業議題盤點相關主管機關與法規分布（對應 law_cli.py radar）
+      args:
+      - name: topic
+        prompt: 請輸入關心的議題關鍵字（如：醫療、食安、資安）
+        required: true
+      phase: planned
+  - id: '4.4'
+    label: 實務判決與案例見解 (LJMeta-in)
+    children:
+    - id: 4.3.1
+      label: 法院實務判決關鍵字檢索
+      hacp_cap: gp04.ljmeta.search
+      ai_hints: 依條件與關鍵字檢索台灣法院實務判決（對應 law_meta_cli.py search）
+      args:
+      - name: keyword
+        prompt: 請輸入案情或法律爭點關鍵字（如：車禍賠償、租屋押金）
+        required: true
+      phase: planned
+    - id: 4.3.2
+      label: 判決案例綜合研析報告
+      hacp_cap: gp04.ljmeta.report
+      ai_hints: 生成單筆判決案例的 Markdown 綜合分析報告（對應 law_meta_cli.py report）
+      args:
+      - name: case_id
+        prompt: 請輸入判決案號或識別碼
+        required: true
+      phase: planned
   phase: beta
-- id: A
+- id: J
   label: 🤖 Aider 自動化任務 (Jobs)
   children:
-  - id: A.1
+  - id: J.1
     label: 範例 Aider Job (背景執行)
     runner: aider
     target: jobs/example.aider
@@ -195,349 +497,3 @@ menus:
       required: true
     phase: beta
   phase: beta
-
-- id: '3'
-  label: 🏛️ GP03：民生便民與政府公開資訊
-  children:
-  - id: '3.1'
-    label: 政府機關與研究報告查詢 (tw-gov-db)
-    children:
-    - id: '3.1.1'
-      label: 中央與地方機關窗口查詢
-      hacp_cap: gp03.govdb.search
-      ai_hints: 查詢政府機關名稱、所屬部會層級與業務窗口
-      args:
-      - name: keyword
-        prompt: 請輸入機關名稱或關鍵字（如：經濟部、勞保局）
-        required: true
-      phase: planned
-    - id: '3.1.2'
-      label: 政府委託研究報告查詢
-      hacp_cap: gp03.govdb.reports
-      ai_hints: 查詢政府各部會委託研究與結案報告清單
-      args:
-      - name: keyword
-        prompt: 請輸入研究主題關鍵字（如：智慧運輸、淨零碳排）
-        required: true
-      phase: planned
-  - id: '3.2'
-    label: 金融監理與防詐警示 (tw-fsc-db)
-    children:
-    - id: '3.2.1'
-      label: 金融裁罰與防詐警示查詢
-      hacp_cap: gp03.fsc.sanction
-      ai_hints: 查詢金管會裁罰處分案件，協助民眾辨識違規機構與防範詐騙
-      args:
-      - name: keyword
-        prompt: 請輸入金融機構或關鍵字（如：富邦、國泰）
-        required: true
-      phase: planned
-    - id: '3.2.2'
-      label: 銀行與金控財務體質查詢
-      hacp_cap: gp03.fsc.bank
-      ai_hints: 查詢本國銀行、金控公司放款與資產品質公開指標
-      args:
-      - name: keyword
-        prompt: 請輸入銀行或金控名稱（如：臺灣銀行、富邦）
-        required: true
-      phase: planned
-    - id: '3.2.3'
-      label: 上市櫃公司營收與估值查詢
-      hacp_cap: gp03.fsc.company
-      ai_hints: 查詢公開發行／上市櫃公司月營收與基本面資料
-      args:
-      - name: keyword
-        prompt: 請輸入公司名稱或股票代號（如：台積電、2330）
-        required: true
-      phase: planned
-    - id: '3.2.4'
-      label: 合法虛擬資產 (VASP) 業者查詢
-      hacp_cap: gp03.fsc.fintech
-      ai_hints: 查詢金管會完成洗錢防制法令遵循聲明之合法虛擬資產平台業者
-      args:
-      - name: keyword
-        prompt: 請輸入平台名稱或關鍵字
-        required: false
-      phase: planned
-    - id: '3.2.5'
-      label: 保險機構與消費爭議申訴查詢
-      hacp_cap: gp03.fsc.insurer
-      ai_hints: 查詢產壽險公司資訊、申訴爭議趨勢與特別補償基金
-      args:
-      - name: keyword
-        prompt: 請輸入保險公司名稱或關鍵字
-        required: true
-      phase: planned
-  - id: '3.3'
-    label: 農業產銷與食安溯源 (tw-agro-db)
-    children:
-    - id: '3.3.1'
-      label: 農產品批發菜價與行情查詢
-      hacp_cap: gp03.agro.search
-      ai_hints: 查詢蔬菜、水果、漁產批發市場交易價格與產地行情
-      args:
-      - name: keyword
-        prompt: 請輸入農產品名稱（如：甘藍、香蕉、吳郭魚）
-        required: true
-      phase: planned
-    - id: '3.3.2'
-      label: 農藥殘留與用藥安全查詢
-      hacp_cap: gp03.agro.pesticide
-      ai_hints: 查詢核准農藥資訊與農產品農藥殘留容許量 (MRL)
-      args:
-      - name: keyword
-        prompt: 請輸入作物或農藥名稱（如：草莓、水稻）
-        required: true
-      phase: planned
-    - id: '3.3.3'
-      label: 有機農產品認證查詢
-      hacp_cap: gp03.agro.organic
-      ai_hints: 查詢台灣有機農業認證機構與有機農產品驗證資訊
-      args:
-      - name: keyword
-        prompt: 請輸入農場、產品或縣市名稱
-        required: true
-      phase: planned
-  - id: '3.4'
-    label: 內政地政與空間便民 (tw-moi-db)
-    children:
-    - id: '3.4.1'
-      label: 縣市鄉鎮行政區劃查詢
-      hacp_cap: gp03.moi.search
-      ai_hints: 查詢台灣縣市、鄉鎮市區行政區碼與轄區資訊
-      args:
-      - name: keyword
-        prompt: 請輸入縣市或鄉鎮名稱（如：臺北市、竹北市）
-        required: true
-      phase: planned
-    - id: '3.4.2'
-      label: 實價登錄統計查詢
-      hacp_cap: gp03.moi.export-real-estate
-      ai_hints: 查詢村里級不動產實價登錄統計資訊
-      args:
-      - name: keyword
-        prompt: 請輸入縣市或鄉鎮區名稱
-        required: true
-      phase: planned
-    - id: '3.4.3'
-      label: 建築執照與使用執照查詢
-      hacp_cap: gp03.moi.export-permits
-      ai_hints: 查詢建築執照與使用執照明細資料
-      args:
-      - name: keyword
-        prompt: 請輸入縣市或建案關鍵字
-        required: true
-      phase: planned
-  - id: '3.5'
-    label: 經濟商工與水利防災 (tw-moea-db)
-    children:
-    - id: '3.5.1'
-      label: 公司行號與商業登記查詢
-      hacp_cap: gp03.moea.search
-      ai_hints: 查詢公司登記、統一編號、商業登記與營業項目
-      args:
-      - name: keyword
-        prompt: 請輸入公司名稱、行號或統編（如：台電、台積電）
-        required: true
-      phase: planned
-    - id: '3.5.2'
-      label: 水利水文與災防查詢
-      hacp_cap: gp03.moea.e40
-      ai_hints: 查詢水庫水情、河川水位與水利防災公開資訊
-      args:
-      - name: keyword
-        prompt: 請輸入水庫、測站或河川名稱
-        required: true
-      phase: planned
-    - id: '3.5.3'
-      label: 能源、油氣與節能查詢
-      hacp_cap: gp03.moea.e30
-      ai_hints: 查詢能源供需、油氣與節能相關公開資訊
-      args:
-      - name: keyword
-        prompt: 請輸入能源或節能關鍵字
-        required: true
-      phase: planned
-  - id: '3.6'
-    label: 環境空品、水質與環保裁罰 (tw-moenv-db)
-    children:
-    - id: '3.6.1'
-      label: 空氣品質與噪音測站查詢
-      hacp_cap: gp03.moenv.air
-      ai_hints: 查詢各地空氣品質指標 (AQI) 與環境噪音監測站資訊
-      args:
-      - name: keyword
-        prompt: 請輸入縣市或測站名稱（如：臺北市、板橋）
-        required: true
-      phase: planned
-    - id: '3.6.2'
-      label: 水庫水質與飲用水安全查詢
-      hacp_cap: gp03.moenv.water
-      ai_hints: 查詢水庫水質監測與自來水飲用水質統計
-      args:
-      - name: keyword
-        prompt: 請輸入水庫名稱或縣市（如：翡翠水庫、石門水庫）
-        required: true
-      phase: planned
-    - id: '3.6.3'
-      label: 環評書件與環保裁罰查詢
-      hacp_cap: gp03.moenv.penalty
-      ai_hints: 查詢環境影響評估審查結果與企業環保裁罰紀錄
-      args:
-      - name: keyword
-        prompt: 請輸入開發案或企業名稱
-        required: true
-      phase: planned
-  - id: '3.7'
-    label: 醫療用藥與健保查詢 (tw-med-db)
-    children:
-    - id: '3.7.1'
-      label: 藥品成分、適應症與價格查詢
-      hacp_cap: gp03.med.search
-      ai_hints: 查詢健保核准藥品名稱、成分、適應症與同成分替代藥品
-      args:
-      - name: keyword
-        prompt: 請輸入藥品名稱或成分（如：普拿疼、Amoxicillin）
-        required: true
-      phase: planned
-    - id: '3.7.2'
-      label: 醫療器材許可證查詢
-      hacp_cap: gp03.med.device
-      ai_hints: 查詢衛福部核准之醫療器材許可證與品名（如口罩、血壓計）
-      args:
-      - name: keyword
-        prompt: 請輸入醫材名稱或許可證字號（如：血壓計、隱形眼鏡）
-        required: true
-      phase: planned
-    - id: '3.7.3'
-      label: 全國醫院與診所院所查詢
-      hacp_cap: gp03.med.hospital
-      ai_hints: 查詢全國健保特約醫院、診所名稱與所在地
-      args:
-      - name: keyword
-        prompt: 請輸入醫院名稱或縣市（如：台大醫院、新竹）
-        required: true
-      phase: planned
-    - id: '3.7.4'
-      label: 藥品回收與安全警訊查詢
-      hacp_cap: gp03.med.recall
-      ai_hints: 查詢近期藥品下架回收與食藥署安全警訊
-      args:
-      - name: keyword
-        prompt: 請輸入藥品名稱或關鍵字
-        required: false
-      phase: planned
-- id: '4'
-  label: ⚖️ GP04：法規權益與實務見解
-  children:
-  - id: '4.1'
-    label: 台灣法規與條文查詢 (law_meta_in)
-    children:
-    - id: '4.1.1'
-      label: 法條關鍵字搜尋
-      hacp_cap: gp04.lawdb.search
-      ai_hints: 搜尋台灣現行法規條文內容（對應 law_cli.py search）
-      args:
-      - name: keyword
-        prompt: 請輸入想查詢的法規或生活關鍵字（如：健保、加班費、個資）
-        required: true
-      phase: planned
-    - id: '4.1.2'
-      label: 法規名錄與白話摘要
-      hacp_cap: gp04.lawdb.laws
-      ai_hints: 查詢法規基本資料與 AI 白話摘要（對應 law_cli.py laws）
-      args:
-      - name: keyword
-        prompt: 請輸入法規名稱關鍵字（如：勞基法、民法）
-        required: true
-      phase: planned
-    - id: '4.1.3'
-      label: 指定條文全文查詢
-      hacp_cap: gp04.lawdb.get
-      ai_hints: 取得特定法規的指定條文全文與相關概念（對應 law_cli.py get）
-      args:
-      - name: law
-        prompt: 請輸入法規名稱或 PCode（如：勞動基準法）
-        required: true
-      - name: article
-        prompt: 請輸入條號（如：第 24 條）
-        required: true
-      phase: planned
-    - id: '4.1.4'
-      label: 法律名詞與概念解釋
-      hacp_cap: gp04.lawdb.concept
-      ai_hints: 查詢法律專有名詞與概念定義（對應 law_cli.py concept）
-      args:
-      - name: keyword
-        prompt: 請輸入法律名詞或概念（如：正當防衛、連帶責任）
-        required: true
-      phase: planned
-    - id: '4.1.5'
-      label: 相關法規與母子法查詢
-      hacp_cap: gp04.lawdb.related
-      ai_hints: 查詢法規的跨法引用網絡與母子法授權關係（對應 law_cli.py related / hierarchy）
-      args:
-      - name: law
-        prompt: 請輸入法規名稱或 PCode（如：全民健康保險法）
-        required: true
-      phase: planned
-  - id: '4.2'
-    label: 民眾權益、罰則與修法影響 (law_meta_in)
-    children:
-    - id: '4.2.1'
-      label: 違法罰則與刑事責任查詢
-      hacp_cap: gp04.lawdb.penalties
-      ai_hints: 自動整理特定法規中的罰鍰金額與刑事責任條文（對應 law_cli.py penalties）
-      args:
-      - name: law
-        prompt: 請輸入欲查詢罰則的法規名稱（如：道路交通管理處罰條例）
-        required: true
-      phase: planned
-    - id: '4.2.2'
-      label: 應注意與禁止事項檢核
-      hacp_cap: gp04.lawdb.audit
-      ai_hints: 自動整理法規中「應、不得、禁止」等民眾或企業義務條文（對應 law_cli.py audit）
-      args:
-      - name: law
-        prompt: 請輸入法規名稱（如：個人資料保護法）
-        required: true
-      phase: planned
-    - id: '4.2.3'
-      label: 修法沿革與影響評估
-      hacp_cap: gp04.lawdb.diff
-      ai_hints: 查詢法規歷次修法沿革與條文修訂連鎖影響（對應 law_cli.py diff / impact）
-      args:
-      - name: law
-        prompt: 請輸入法規名稱（如：勞動基準法）
-        required: true
-      phase: planned
-    - id: '4.2.4'
-      label: 跨部會法規監管雷達
-      hacp_cap: gp04.lawdb.radar
-      ai_hints: 依生活或產業議題盤點相關主管機關與法規分布（對應 law_cli.py radar）
-      args:
-      - name: topic
-        prompt: 請輸入關心的議題關鍵字（如：醫療、食安、資安）
-        required: true
-      phase: planned
-  - id: '4.3'
-    label: 實務判決與案例見解 (LJMeta-in)
-    children:
-    - id: '4.3.1'
-      label: 法院實務判決關鍵字檢索
-      hacp_cap: gp04.ljmeta.search
-      ai_hints: 依條件與關鍵字檢索台灣法院實務判決（對應 law_meta_cli.py search）
-      args:
-      - name: keyword
-        prompt: 請輸入案情或法律爭點關鍵字（如：車禍賠償、租屋押金）
-        required: true
-      phase: planned
-    - id: '4.3.2'
-      label: 判決案例綜合研析報告
-      hacp_cap: gp04.ljmeta.report
-      ai_hints: 生成單筆判決案例的 Markdown 綜合分析報告（對應 law_meta_cli.py report）
-      args:
-      - name: case_id
-        prompt: 請輸入判決案號或識別碼
-        required: true
-      phase: planned
